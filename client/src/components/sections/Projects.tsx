@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Cpu, Sparkles, Receipt, ShieldAlert, Eye, Car } from "lucide-react";
+import { ExternalLink, Github, Cpu, Sparkles, Receipt, ShieldAlert, Eye, Car, Play } from "lucide-react";
 
 const projects = [
   {
@@ -12,7 +13,7 @@ const projects = [
     color: "from-violet-500 to-fuchsia-500",
     github: "https://github.com/SIDDHU-23052006/content-creation",
     live: "https://content-creation-lac.vercel.app/",
-    screenshot: "/assets/info-creator-ab.webp"
+    walkthrough: true
   },
   {
     title: "Invoice Generator",
@@ -70,6 +71,56 @@ const projects = [
     live: "" // no link
   }
 ];
+
+function InfoCreatorWalkthrough() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div id="info-creator-demo" className="mb-6 scroll-mt-24">
+      <p id="info-creator-demo-description" className="sr-only">
+        Silent walkthrough showing a generated draft, Advanced Mode and A/B testing,
+        the document editor, usage dashboard, and profile.
+      </p>
+      {isOpen ? (
+        <video
+          ref={(node) => { node?.focus(); }}
+          controls
+          autoPlay
+          muted
+          playsInline
+          tabIndex={0}
+          aria-label="Info Creator 20-second walkthrough"
+          aria-describedby="info-creator-demo-description"
+          className="block w-full aspect-[341/234] rounded-xl border border-white/10 bg-black object-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          src="/assets/info-creator-walkthrough.mp4"
+        >
+          <a href="/assets/info-creator-walkthrough.mp4">Open the Info Creator walkthrough</a>
+        </video>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-describedby="info-creator-demo-description"
+          className="relative block w-full overflow-hidden rounded-xl border border-white/10 bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <img
+            src="/assets/info-creator-demo-preview.webp"
+            alt=""
+            width={960}
+            height={658}
+            loading="lazy"
+            decoding="async"
+            className="block w-full aspect-[341/234] object-contain"
+          />
+          <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-black/80 px-3 py-3 text-sm font-semibold text-white">
+            <Play size={16} aria-hidden="true" />
+            Watch 20-sec demo
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
 
 export function Projects() {
   return (
@@ -155,15 +206,7 @@ export function Projects() {
                   {project.description}
                 </p>
 
-                {project.screenshot && (
-                  <img
-                    src={project.screenshot}
-                    alt="Info Creator prompt comparison screen with two generated drafts side by side"
-                    className="mb-6 w-full aspect-video object-cover rounded-xl border border-white/10"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
+                {project.walkthrough && <InfoCreatorWalkthrough />}
 
                 {project.highlights.length > 0 && (
                   <div className="mb-6 space-y-2">
