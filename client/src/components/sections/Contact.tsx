@@ -39,7 +39,7 @@ export function Contact() {
               Let's build something <span className="text-gradient">extraordinary.</span>
             </h2>
             <p className="text-lg text-muted-foreground mb-12 max-w-md">
-              Whether you have a project in mind, a hackathon team to assemble, or just want to chat about tech—I'm always open to discussing new opportunities.
+              I'm looking for an on-site software development internship in or near Puducherry. If your team has an opening, I'd love to hear from you.
             </p>
 
             <div className="space-y-8">

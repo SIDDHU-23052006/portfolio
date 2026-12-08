@@ -22,7 +22,7 @@ export function Hero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
             </span>
-            <span className="text-sm font-medium text-white/80">Available for Opportunities</span>
+            <span className="text-sm font-medium text-white/80">Open to On-Site Internships in Puducherry</span>
           </div>
           
           <div>
@@ -31,12 +31,12 @@ export function Hero() {
               SIDDHARTH <span className="text-gradient">B</span>
             </h1>
             <p className="text-3xl md:text-4xl font-display font-bold text-white/80">
-              Building the Future with <span className="text-gradient">Data & Code</span>
+              Software Development with <span className="text-gradient">React, Java & SQL</span>
             </p>
           </div>
           
           <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed">
-            I'm a visionary B-Tech CSE student (8.41 CGPA) specializing in Full-Stack Development, Data Analysis, and IoT. Leading award-winning projects that bridge the gap between software and the physical world.
+            I'm a final-year B.Tech Computer Science and Engineering student (2023–2027). I've built a React invoicing app, an AI writing tool, and an ESP32 prototype for train ticket verification.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mt-4">

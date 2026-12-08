@@ -40,7 +40,7 @@ const roadmapEvents = [
     year: "2023 - 2027",
     title: "B-Tech Computer Science (CSE)",
     subtitle: "Sri Manakula Vinayagar Engineering College, Puducherry",
-    metric: "8.41 CGPA (up to 5th sem)",
+    metric: "2023–2027 · Final year",
     description: "Deepening theoretical and practical foundations in core computer science, database systems, data structures, and application development.",
     icon: GraduationCap,
     color: "from-purple-500 to-indigo-400"
@@ -54,7 +54,7 @@ const roadmapEvents = [
     year: "2026",
     title: "Web Developer (Intern)",
     subtitle: "GodParticles (Chennai)",
-    description: "Processed and analyzed visual inspection data for Printed Circuit Boards. Optimized computer vision defect-detection algorithms, leading to significantly higher accuracy in automated manufacturing quality assurance.",
+    description: "Built a React invoicing application with line items, automatic tax and total calculations, and PDF export.",
     icon: Briefcase,
     color: "from-teal-500 to-emerald-400"
   },

@@ -4,46 +4,47 @@ import { ExternalLink, Github, Cpu, Sparkles, Receipt, ShieldAlert, Eye, Car } f
 const projects = [
   {
     title: "AI Content Creation (Info Creator)",
-    role: "AI Developer",
-    description: "An intelligent web-based platform that integrates Large Language Models (LLMs) with an interactive rich text editor workspace. Assists users in generating structured contextual drafts, customizing sentence tone and formatting in real-time, and tracking readability analysis with detailed writing metrics.",
-    tags: ["React", "Flask", "Python", "LLMs (OpenAI/Gemini/Mistral)", "Rich Text Editor", "Readability Analysis"],
+    role: "Full-Stack Developer",
+    description: "A React writing workspace for generating, editing, and exporting AI-assisted drafts. It includes tone controls, a rich-text editor, and readability metrics.",
+    tags: ["React", "Vite", "Flask", "LLM APIs", "Rich-Text Editor"],
     highlights: [],
     icon: Sparkles,
     color: "from-violet-500 to-fuchsia-500",
-    github: "https://github.com/SIDDHU-23052006/content-creation.git",
-    live: "https://content-creation-lac.vercel.app/"
+    github: "https://github.com/SIDDHU-23052006/content-creation",
+    live: "https://content-creation-lac.vercel.app/",
+    screenshot: "/assets/info-creator-ab.webp"
   },
   {
     title: "Invoice Generator",
     role: "Software Dev Intern",
-    description: "A comprehensive SAP-mapped billing solution designed to streamline invoice operations for finance workflows. Features real-time tax and total calculations, robust invoice management pipelines, and seamless PDF document export capabilities.",
-    tags: ["React", "Flask", "SQL", "Python", "Data Management", "PDF Generation"],
+    description: "A billing app that lets users enter invoice line items, calculate taxes and totals, preview the result, and export a PDF.",
+    tags: ["React", "TypeScript", "Express", "PostgreSQL", "PDF Export"],
     highlights: [],
     icon: Receipt,
     color: "from-emerald-400 to-teal-500",
-    github: "https://github.com/SIDDHU-23052006/iNVOICE_gENERATOR.git",
+    github: "https://github.com/SIDDHU-23052006/iNVOICE_gENERATOR",
     live: "https://i-nvoice-g-enerator-api-server.vercel.app/"
   },
   {
     title: "Smart Train Ticket Verification System",
     role: "Team Leader",
-    description: "An automated web and Android IoT system that revolutionizes train travel validation. Integrates entry-point deep sensors for passenger detection, NFC readers for ticket checks, and ESP32-CAM AI Thinker modules for real-time image recognition and unauthorized entry prevention.",
-    tags: ["React", "Firebase", "Flask", "Java", "IoT", "Arduino", "ESP32-CAM", "NFC"],
+    description: "Our prototype demonstrated coach-entry ticket checks using an ESP32, an RFID reader, and a motion sensor. I worked on the entry hardware and scan feedback; a teammate built the backend and database.",
+    tags: ["ESP32", "Arduino", "RFID", "PIR Sensor", "OLED", "Firebase"],
     highlights: ["1st Place - Innovators Day Hackathon", "Top 10 - National Project Expo"],
     icon: Cpu,
     color: "from-blue-500 to-cyan-400",
-    github: "https://github.com/SIDDHU-23052006/Smart_Train_Ticket_Verification_System.git",
+    github: "https://github.com/SIDDHU-23052006/Smart_Train_Ticket_Verification_System",
     live: "" // same as github -> show only github button
   },
   {
     title: "FactoryGuard - Predictive Maintenance",
     role: "Data Engineer",
-    description: "An end-to-end Machine Learning and IoT simulation system that forecasts factory machine breakdowns up to 24 hours in advance. Using real-time stream simulation of IoT sensor data (temperature, vibration, and pressure), Factory Guard calculates rolling window health metrics and deploys an optimized XGBoost classifier to predict failures before they happen—allowing operators to schedule maintenance and prevent costly production downtime.",
+    description: "A predictive maintenance prototype trained and evaluated on simulated machine telemetry. I built lag and rolling-window features and handled class imbalance. Its results have not been validated on production equipment.",
     tags: ["Python", "Flask", "XGBoost", "Machine Learning", "IoT", "Data Engineering", "Stream Simulation"],
     highlights: [],
     icon: ShieldAlert,
     color: "from-rose-500 to-amber-500",
-    github: "https://github.com/SIDDHU-23052006/Factory-Gaurd-AI-Predictive-Maintanence.git",
+    github: "https://github.com/SIDDHU-23052006/Factory-Gaurd-AI-Predictive-Maintanence",
     live: "" // same as github -> show only github button
   },
   {
@@ -54,7 +55,7 @@ const projects = [
     highlights: [],
     icon: Eye,
     color: "from-indigo-500 to-purple-500",
-    github: "https://github.com/SIDDHU-23052006/VisionSpec_QC.git",
+    github: "https://github.com/SIDDHU-23052006/VisionSpec_QC",
     live: "" // same as github -> show only github button
   },
   {
@@ -114,16 +115,16 @@ export function Projects() {
                       <project.icon className="w-6 h-6 text-white" />
                     </div>
                   </div>
-                  <div className="flex gap-3">
+                  <div className="flex flex-wrap justify-end gap-2 ml-3">
                     {project.github && (
                       <a 
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-3 text-xs font-medium border border-white/10 text-muted-foreground hover:text-white hover:bg-white/10 transition-colors"
                         title="GitHub Repository"
                       >
-                        <Github size={18} />
+                        <Github size={15} aria-hidden="true" /> Source Code
                       </a>
                     )}
                     {project.live && (
@@ -131,10 +132,10 @@ export function Projects() {
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-3 text-xs font-medium border border-white/10 text-muted-foreground hover:text-white hover:bg-white/10 transition-colors"
                         title="Live Site"
                       >
-                        <ExternalLink size={18} />
+                        <ExternalLink size={15} aria-hidden="true" /> Live Demo
                       </a>
                     )}
                   </div>
@@ -153,6 +154,16 @@ export function Projects() {
                 <p className="text-muted-foreground mb-6 flex-grow leading-relaxed">
                   {project.description}
                 </p>
+
+                {project.screenshot && (
+                  <img
+                    src={project.screenshot}
+                    alt="Info Creator prompt comparison screen with two generated drafts side by side"
+                    className="mb-6 w-full aspect-video object-cover rounded-xl border border-white/10"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
 
                 {project.highlights.length > 0 && (
                   <div className="mb-6 space-y-2">
@@ -180,4 +191,3 @@ export function Projects() {
     </section>
   );
 }
-
