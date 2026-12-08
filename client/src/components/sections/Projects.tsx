@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Github, Cpu, Sparkles, Receipt, ShieldAlert, Eye, Car, Play } from "lucide-react";
 
@@ -74,6 +74,18 @@ const projects = [
 
 function InfoCreatorWalkthrough() {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (window.location.hash !== "#info-creator-demo") return;
+    // A direct link can arrive before the React project card exists.
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("info-creator-demo")?.scrollIntoView({
+        block: "center",
+        behavior: "instant",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <div id="info-creator-demo" className="mb-6 scroll-mt-24">
