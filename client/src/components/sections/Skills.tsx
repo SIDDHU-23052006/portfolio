@@ -36,12 +36,11 @@ export function Skills() {
           {skills.map((skill, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.05, type: "spring", stiffness: 200 }}
-              whileHover={{ y: -5, scale: 1.05 }}
-              className="glass-card px-6 py-4 rounded-2xl flex items-center gap-3 border border-white/5 hover:border-white/20 cursor-default"
+              transition={{ delay: (idx % 5) * 0.045, duration: 0.38 }}
+              className="portfolio-skill glass-card px-6 py-4 rounded-2xl flex items-center gap-3 border border-white/5 hover:border-white/20 cursor-default"
             >
               <div className={`w-10 h-10 rounded-xl ${skill.bg} flex items-center justify-center`}>
                 <skill.icon className={`w-5 h-5 ${skill.color}`} />

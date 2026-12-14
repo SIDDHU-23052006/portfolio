@@ -1,25 +1,22 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Github, Linkedin, Mail, Trophy } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, Trophy } from "lucide-react";
 import profileImg from "@assets/favicon.png";
 
 export function Hero() {
   return (
-    <section id="home" className="min-h-screen relative flex items-center pt-20 overflow-hidden bg-gradient-mesh">
+    <section id="home" className="min-h-screen relative flex items-center pt-24 pb-14 lg:pb-0 lg:pt-20 overflow-hidden bg-gradient-mesh">
       {/* Decorative background elements */}
       <div className="absolute top-1/4 -left-64 w-96 h-96 bg-primary/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
       <div className="absolute bottom-1/4 -right-64 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-2 gap-11 lg:gap-12 items-center relative z-10">
         
-        <motion.div 
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col gap-6"
+        <div
+          className="portfolio-hero-copy flex flex-col gap-6"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md w-fit">
             <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="portfolio-status-signal absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
             </span>
             <span className="text-sm font-medium text-white/80">Open to On-Site Internships in Puducherry</span>
@@ -75,31 +72,33 @@ export function Hero() {
               </a>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         <motion.div 
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.97, y: 14 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="relative lg:ml-auto w-full max-w-md mx-auto"
+          className="portfolio-portrait relative lg:ml-auto w-full max-w-md mx-auto"
         >
           {/* Decorative frame for image */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-rose-500 to-violet-600 rounded-[2rem] transform rotate-3 scale-105 opacity-50 blur-lg animate-pulse" />
+          <svg className="portfolio-portrait-trace" aria-hidden="true" focusable="false" viewBox="0 0 120 120" preserveAspectRatio="none">
+            <path pathLength="1" d="M5 34V17Q5 5 17 5H36 M84 5h19q12 0 12 12v17" />
+            <path pathLength="1" d="M5 86v17q0 12 12 12h19m48 0h19q12 0 12-12V86" />
+          </svg>
+          <div className="absolute inset-0 bg-gradient-to-tr from-rose-500 to-violet-600 rounded-[2rem] transform rotate-3 scale-105 opacity-45 blur-lg" />
           <div className="absolute inset-0 bg-gradient-to-tr from-rose-500 to-violet-600 rounded-[2rem] transform -rotate-3 scale-[1.02] opacity-80" />
           
-          <div className="relative rounded-[2rem] overflow-hidden border border-white/20 bg-card p-2 transform transition-transform duration-500 hover:scale-[1.02]">
+          <div className="relative rounded-[2rem] overflow-hidden border border-white/20 bg-card p-2">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70 z-10" />
             <img 
               src={profileImg} 
-              alt="Profile" 
+              alt="Portrait of Siddharth B"
               className="w-full h-auto object-cover rounded-[1.5rem] relative z-0 filter contrast-125 saturate-110"
             />
             
             {/* Floating Badges */}
-            <motion.div 
-              animate={{ y: [0, -10, 0] }} 
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-4 left-4 sm:top-6 sm:left-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-white/20 shadow-lg"
+            <div
+              className="portfolio-badge absolute top-4 left-4 sm:top-6 sm:left-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-white/20 shadow-lg"
             >
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
                 <span className="font-bold font-display text-sm sm:text-lg">1st</span>
@@ -108,11 +107,9 @@ export function Hero() {
                 <p className="text-[10px] sm:text-xs text-muted-foreground font-medium">Hackathon</p>
                 <p className="text-xs sm:text-sm font-bold text-white">Winner</p>
               </div>
-            </motion.div>
-            <motion.div 
-              animate={{ y: [0, -8, 0] }} 
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              className="absolute top-1/2 -translate-y-1/2 left-4 sm:translate-y-0 sm:top-auto sm:bottom-6 sm:left-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-white/20 shadow-lg"
+            </div>
+            <div
+              className="portfolio-badge absolute top-1/2 -translate-y-1/2 left-4 sm:translate-y-0 sm:top-auto sm:bottom-6 sm:left-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-white/20 shadow-lg"
             >
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 shrink-0">
                 <Trophy className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
@@ -121,11 +118,9 @@ export function Hero() {
                 <p className="text-[10px] sm:text-xs text-muted-foreground font-medium">SGFI National</p>
                 <p className="text-xs sm:text-sm font-bold text-white">Football Player</p>
               </div>
-            </motion.div>
-            <motion.div 
-              animate={{ y: [0, 10, 0] }} 
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-white/20 shadow-lg"
+            </div>
+            <div
+              className="portfolio-badge absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-white/20 shadow-lg"
             >
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
                 <span className="font-bold font-display text-sm sm:text-lg">10</span>
@@ -134,7 +129,7 @@ export function Hero() {
                 <p className="text-[10px] sm:text-xs text-muted-foreground font-medium">National Expo</p>
                 <p className="text-xs sm:text-sm font-bold text-white">Top 10 Rank</p>
               </div>
-            </motion.div>
+            </div>
           </div>
         </motion.div>
 

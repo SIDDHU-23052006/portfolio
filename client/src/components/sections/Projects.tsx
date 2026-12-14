@@ -164,16 +164,16 @@ export function Projects() {
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ delay: idx * 0.1, duration: 0.6 }}
-              className="group relative rounded-[2rem] p-[1px] bg-gradient-to-br from-white/10 to-transparent hover:from-primary/30 hover:to-secondary/30 transition-all duration-500"
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ delay: (idx % 2) * 0.075, duration: 0.45 }}
+              className="portfolio-project group relative rounded-[2rem] p-[1px] bg-gradient-to-br from-white/10 to-transparent hover:from-primary/30 hover:to-secondary/30 transition-all duration-500"
             >
               <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-[2rem] blur-xl z-0" />
               
               <div className="relative z-10 h-full bg-card rounded-[2rem] p-8 flex flex-col glass-card border-none">
                 
                 <div className="flex justify-between items-start mb-6">
-                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${project.color} p-[1px]`}>
+                  <div className={`portfolio-project-icon w-14 h-14 rounded-2xl bg-gradient-to-br ${project.color} p-[1px]`}>
                     <div className="w-full h-full bg-card rounded-[15px] flex items-center justify-center">
                       <project.icon className="w-6 h-6 text-white" />
                     </div>

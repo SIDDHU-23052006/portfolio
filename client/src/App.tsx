@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -19,8 +20,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Router />
-        <Toaster />
+        <MotionConfig reducedMotion="user">
+          <Router />
+          <Toaster />
+        </MotionConfig>
       </TooltipProvider>
     </QueryClientProvider>
   );

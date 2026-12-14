@@ -30,8 +30,8 @@ export function Contact() {
           
           {/* Contact Info */}
           <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="flex flex-col justify-center"
           >
@@ -63,11 +63,11 @@ export function Contact() {
 
           {/* Contact Form */}
           <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="glass-card p-8 md:p-10 rounded-[2.5rem] relative overflow-hidden">
+            <div className="portfolio-contact-panel glass-card p-8 md:p-10 rounded-[2.5rem] relative overflow-hidden">
               {/* Form Glow Effect */}
               <div className="absolute -top-32 -right-32 w-64 h-64 bg-primary/20 rounded-full blur-[80px]" />
               

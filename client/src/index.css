@@ -93,3 +93,138 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
 }
+
+/* Portfolio motion: short entrances, with movement tied to what you interact with. */
+.portfolio-scroll-progress {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: 3px;
+  transform-origin: left;
+  background: linear-gradient(90deg, #f472b6, #a78bfa 62%, #60a5fa);
+}
+
+.portfolio-hero-copy > * {
+  animation: portfolio-enter 560ms cubic-bezier(.2,.7,.25,1) both;
+}
+.portfolio-hero-copy > :nth-child(2) { animation-delay: 70ms; }
+.portfolio-hero-copy > :nth-child(3) { animation-delay: 125ms; }
+.portfolio-hero-copy > :nth-child(4) { animation-delay: 185ms; }
+.portfolio-hero-copy > :nth-child(5) { animation-delay: 240ms; }
+.portfolio-hero-copy > *:focus-within { animation: none; }
+
+.portfolio-status-signal {
+  animation: portfolio-signal 1.7s ease-out 2 both;
+}
+.portfolio-portrait-trace {
+  position: absolute;
+  z-index: 15;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+  stroke: #e9a7fc;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+}
+.portfolio-portrait-trace path {
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  opacity: .72;
+  animation: portfolio-trace 1.25s 270ms ease-out both;
+}
+.portfolio-portrait-trace path + path {
+  stroke: #a78bfa;
+  animation-delay: 460ms;
+}
+.portfolio-badge {
+  animation: portfolio-enter .5s .44s cubic-bezier(.2,.7,.25,1) both;
+}
+.portfolio-badge:nth-of-type(3) { animation-delay: .54s; }
+.portfolio-badge:nth-of-type(4) { animation-delay: .64s; }
+
+.portfolio-project,
+.portfolio-skill,
+.portfolio-project-icon {
+  transition-property: translate, box-shadow, border-color, background-color, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(.2,.7,.25,1);
+}
+.portfolio-project:focus-within {
+  opacity: 1 !important;
+  box-shadow: 0 0 0 1px #a78bfa9e;
+}
+.portfolio-roadmap-ink {
+  height: 100%;
+  transform-origin: top;
+  background: linear-gradient(180deg, #60a5fa, #a78bfa 55%, #fb7185);
+  box-shadow: 0 0 12px #a78bfa80;
+}
+.portfolio-contact-panel::after {
+  content: "";
+  position: absolute;
+  inset: 18px 22px auto;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #f472b6, #a78bfa, transparent);
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.portfolio-contact-panel:focus-within::after { opacity: .7; }
+
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-project:hover {
+    translate: 0 -5px;
+    box-shadow: 0 14px 34px -18px #a78bfa90;
+  }
+  .portfolio-project:hover .portfolio-project-icon { box-shadow: 0 0 20px #a78bfa45; }
+  .portfolio-skill:hover { translate: 0 -3px; }
+}
+@media (max-width: 639px) {
+  .portfolio-portrait-trace {
+    inset: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
+  }
+}
+
+@keyframes portfolio-enter {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes portfolio-signal {
+  from { opacity: .65; scale: 1; }
+  to { opacity: 0; scale: 1.9; }
+}
+@keyframes portfolio-trace {
+  from { stroke-dashoffset: 1; opacity: .25; }
+  to { stroke-dashoffset: 0; opacity: .72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-hero-copy > *,
+  .portfolio-badge,
+  .portfolio-portrait-trace path {
+    animation: none;
+  }
+  .portfolio-status-signal,
+  .portfolio-scroll-progress,
+  .portfolio-roadmap-track {
+    display: none;
+  }
+  .portfolio-project:hover,
+  .portfolio-skill:hover,
+  .glow-hover:hover {
+    translate: none;
+    transform: none;
+  }
+  .portfolio-project,
+  .portfolio-skill,
+  .portfolio-project-icon,
+  .portfolio-contact-panel::after {
+    transition-duration: 0s;
+  }
+}

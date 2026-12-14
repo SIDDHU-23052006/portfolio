@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, useScroll } from "framer-motion";
 import { 
   Briefcase, 
   GraduationCap, 
@@ -359,6 +359,11 @@ function InteractiveFolderCard({
 }
 
 export function Experience() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 78%", "end 65%"],
+  });
   return (
     <section id="experience" className="py-32 relative border-t border-white/5 bg-gradient-to-b from-transparent to-background/50 overflow-hidden">
       
@@ -390,10 +395,13 @@ export function Experience() {
         </div>
 
         {/* Roadmap Timeline */}
-        <div className="relative mb-32">
+        <div ref={timelineRef} className="relative mb-32">
           {/* Central Line */}
           <div className="absolute left-6 md:left-1/2 top-4 bottom-4 w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-rose-500 -translate-x-1/2 opacity-25 hidden md:block" />
           <div className="absolute left-6 top-4 bottom-4 w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-rose-500 -translate-x-1/2 opacity-25 md:hidden" />
+          <div aria-hidden="true" className="portfolio-roadmap-track absolute left-6 md:left-1/2 top-4 bottom-4 w-[2px] -translate-x-1/2">
+            <motion.div className="portfolio-roadmap-ink" style={{ scaleY: scrollYProgress }} />
+          </div>
 
           <div className="space-y-16">
             {roadmapEvents.map((event, idx) => {
