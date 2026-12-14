@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useScroll } from "framer-motion";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
 import { 
   Briefcase, 
   GraduationCap, 
@@ -145,6 +146,10 @@ interface FolderCardProps {
   rightPhotoIdx: number;
 }
 
+function thumbnail(src: string) {
+  return src.replace("/assets/", "/assets/thumbs/").replace(/\.[^.]+$/, ".webp");
+}
+
 function InteractiveFolderCard({ 
   item, 
   index, 
@@ -195,6 +200,15 @@ function InteractiveFolderCard({
         }}
         whileHover="hover"
         className="relative h-[200px] cursor-pointer group select-none overflow-visible"
+        role="button"
+        tabIndex={0}
+        aria-label={`Open photo gallery: ${item.title}`}
+        onKeyDown={(event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          setActivePhotoIdx(0);
+          setIsOpen(true);
+        }}
       >
         {/* Folder Back Cover */}
         <div className="absolute inset-0 bg-neutral-950/80 rounded-3xl border border-white/5 shadow-2xl z-0" />
@@ -210,9 +224,9 @@ function InteractiveFolderCard({
             <motion.div 
               variants={leftPhotoVariants}
               initial="initial"
-              className="absolute left-[12%] top-2 w-[38%] aspect-[4/3] rounded-lg border border-white/10 shadow-2xl overflow-hidden origin-bottom transition-all duration-300 pointer-events-none"
+              className="absolute left-[12%] top-2 w-[38%] aspect-[4/3] rounded-lg border border-white/10 shadow-lg overflow-hidden origin-bottom pointer-events-none"
             >
-              <img src={photos[leftPhotoIdx].src} alt="" className="w-full h-full object-cover" />
+              <img src={thumbnail(photos[leftPhotoIdx].src)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </motion.div>
           )}
 
@@ -221,9 +235,9 @@ function InteractiveFolderCard({
             <motion.div 
               variants={rightPhotoVariants}
               initial="initial"
-              className="absolute right-[12%] top-2 w-[38%] aspect-[4/3] rounded-lg border border-white/10 shadow-2xl overflow-hidden origin-bottom transition-all duration-300 pointer-events-none"
+              className="absolute right-[12%] top-2 w-[38%] aspect-[4/3] rounded-lg border border-white/10 shadow-lg overflow-hidden origin-bottom pointer-events-none"
             >
-              <img src={photos[rightPhotoIdx].src} alt="" className="w-full h-full object-cover" />
+              <img src={thumbnail(photos[rightPhotoIdx].src)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </motion.div>
           )}
 
@@ -232,16 +246,16 @@ function InteractiveFolderCard({
             <motion.div 
               variants={centerPhotoVariants}
               initial="initial"
-              className="absolute left-[32%] top-0 w-[36%] aspect-[3/4] rounded-lg border border-white/15 shadow-2xl overflow-hidden origin-bottom transition-all duration-300 pointer-events-none"
+              className="absolute left-[32%] top-0 w-[36%] aspect-[3/4] rounded-lg border border-white/15 shadow-lg overflow-hidden origin-bottom pointer-events-none"
             >
-              <img src={photos[centerPhotoIdx].src} alt="" className="w-full h-full object-cover" />
+              <img src={thumbnail(photos[centerPhotoIdx].src)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </motion.div>
           )}
 
         </div>
 
         {/* Folder Front Cover */}
-        <div className="absolute bottom-0 inset-x-0 h-[60%] bg-gradient-to-br from-card/90 via-card/95 to-neutral-900/95 backdrop-blur-xl rounded-b-3xl rounded-t-lg border-t border-white/10 border-x border-b shadow-[0_-5px_20px_-5px_rgba(0,0,0,0.5)] z-30 transition-all duration-500 group-hover:border-t-primary/30 flex flex-col justify-between p-5">
+        <div className="absolute bottom-0 inset-x-0 h-[60%] bg-gradient-to-br from-card via-card to-neutral-900 rounded-b-3xl rounded-t-lg border-t border-white/10 border-x border-b shadow-[0_-5px_20px_-5px_rgba(0,0,0,0.5)] z-30 transition-all duration-500 group-hover:border-t-primary/30 flex flex-col justify-between p-5">
           <div className="flex gap-4 items-start">
             <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 font-bold shrink-0 group-hover:scale-105 transition-transform">
               {index + 1}
@@ -269,10 +283,10 @@ function InteractiveFolderCard({
       </motion.div>
 
       {/* Lightbox / Gallery Modal */}
-      {isOpen && (
+      {isOpen && createPortal(
         <div 
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 bg-background/95 backdrop-blur-md z-[100] flex flex-col items-center justify-center p-6"
+          className="fixed inset-0 bg-background/95 z-[100] flex flex-col items-center justify-center p-6"
         >
           {/* Close button */}
           <button 
@@ -305,7 +319,7 @@ function InteractiveFolderCard({
 
             {/* Image */}
             <img 
-              src={photos[activePhotoIdx].src} 
+              src={photos[activePhotoIdx].src} decoding="async"
               alt={photos[activePhotoIdx].caption} 
               className="max-w-full max-h-full object-contain rounded-2xl border border-white/10 shadow-2xl"
             />
@@ -348,28 +362,22 @@ function InteractiveFolderCard({
                   activePhotoIdx === pIdx ? "border-primary scale-105 shadow-lg shadow-primary/20" : "border-white/10 hover:border-white/30"
                 }`}
               >
-                <img src={photo.src} alt="" className="w-full h-full object-cover" />
+                <img src={thumbnail(photo.src)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
 }
 
 export function Experience() {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 78%", "end 65%"],
-  });
   return (
     <section id="experience" className="py-32 relative border-t border-white/5 bg-gradient-to-b from-transparent to-background/50 overflow-hidden">
       
       {/* Background glow effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/3 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         
@@ -395,12 +403,12 @@ export function Experience() {
         </div>
 
         {/* Roadmap Timeline */}
-        <div ref={timelineRef} className="relative mb-32">
+        <div className="relative mb-32">
           {/* Central Line */}
           <div className="absolute left-6 md:left-1/2 top-4 bottom-4 w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-rose-500 -translate-x-1/2 opacity-25 hidden md:block" />
           <div className="absolute left-6 top-4 bottom-4 w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-rose-500 -translate-x-1/2 opacity-25 md:hidden" />
           <div aria-hidden="true" className="portfolio-roadmap-track absolute left-6 md:left-1/2 top-4 bottom-4 w-[2px] -translate-x-1/2">
-            <motion.div className="portfolio-roadmap-ink" style={{ scaleY: scrollYProgress }} />
+            <div className="portfolio-roadmap-ink" />
           </div>
 
           <div className="space-y-16">
@@ -416,7 +424,7 @@ export function Experience() {
                   >
                     <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.5)] border-2 border-background" />
                     <div className="pl-12 md:pl-0">
-                      <span className="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest bg-purple-500/10 border border-purple-500/30 text-purple-300 backdrop-blur-md">
+                      <span className="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest bg-purple-500/10 border border-purple-500/30 text-purple-300">
                         {event.title}
                       </span>
                     </div>
@@ -447,7 +455,7 @@ export function Experience() {
                       transition={{ duration: 0.6 }}
                       className="group relative rounded-[2rem] p-[1px] bg-gradient-to-br from-white/10 to-transparent hover:from-primary/30 hover:to-secondary/30 transition-all duration-500 shadow-xl"
                     >
-                      <div className="relative z-10 bg-card/60 backdrop-blur-xl rounded-[2.0rem] p-6 md:p-8 flex flex-col border border-white/5 hover:border-white/10 transition-colors">
+                      <div className="relative z-10 bg-card rounded-[2.0rem] p-6 md:p-8 flex flex-col border border-white/5 hover:border-white/10 transition-colors">
                         
                         <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
                           <span className="text-xs font-bold uppercase tracking-widest text-primary/90 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">

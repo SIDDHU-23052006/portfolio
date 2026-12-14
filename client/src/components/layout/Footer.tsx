@@ -6,7 +6,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/10 py-8 relative overflow-hidden bg-black/50 backdrop-blur-lg">
+    <footer className="border-t border-white/10 py-8 relative overflow-hidden bg-black/50">
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
         
         <div className="text-xl font-display font-bold tracking-tighter text-white">

@@ -18,7 +18,6 @@ export function Skills() {
   return (
     <section className="py-24 relative overflow-hidden">
       {/* Background Decor */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-[400px] bg-primary/5 rounded-[100%] blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center mb-16">
@@ -40,7 +39,7 @@ export function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: (idx % 5) * 0.045, duration: 0.38 }}
-              className="portfolio-skill glass-card px-6 py-4 rounded-2xl flex items-center gap-3 border border-white/5 hover:border-white/20 cursor-default"
+              className="portfolio-skill glass-card px-4 sm:px-6 py-3 sm:py-4 rounded-2xl flex items-center gap-3 border border-white/5 hover:border-white/20 cursor-default"
             >
               <div className={`w-10 h-10 rounded-xl ${skill.bg} flex items-center justify-center`}>
                 <skill.icon className={`w-5 h-5 ${skill.color}`} />
