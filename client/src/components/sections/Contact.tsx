@@ -26,7 +26,7 @@ export function Contact() {
   return (
     <section id="contact" className="py-32 relative border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
           
           {/* Contact Info */}
           <motion.div 
@@ -67,9 +67,8 @@ export function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="portfolio-contact-panel glass-card p-8 md:p-10 rounded-[2.5rem] relative overflow-hidden">
+            <div className="portfolio-contact-panel glass-card p-5 sm:p-8 md:p-10 rounded-[2.5rem] relative overflow-hidden">
               {/* Form Glow Effect */}
-              <div className="absolute -top-32 -right-32 w-64 h-64 bg-primary/20 rounded-full blur-[80px]" />
               
               <h3 className="text-2xl font-display font-bold text-white mb-8 relative z-10">Send a Message</h3>
               

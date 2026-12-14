@@ -1,20 +1,17 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Github, Linkedin, Mail, Trophy } from "lucide-react";
-import profileImg from "@assets/favicon.png";
 
 export function Hero() {
   return (
     <section id="home" className="min-h-screen relative flex items-center pt-24 pb-14 lg:pb-0 lg:pt-20 overflow-hidden bg-gradient-mesh">
       {/* Decorative background elements */}
-      <div className="absolute top-1/4 -left-64 w-96 h-96 bg-primary/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-64 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-2 gap-11 lg:gap-12 items-center relative z-10">
         
         <div
           className="portfolio-hero-copy flex flex-col gap-6"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md w-fit">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 w-fit">
             <span className="relative flex h-3 w-3">
               <span className="portfolio-status-signal absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
@@ -49,7 +46,7 @@ export function Hero() {
             
             <a 
               href="#contact"
-              className="inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 border border-white/10 bg-white/5 rounded-full hover:bg-white/10 backdrop-blur-sm"
+              className="inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 border border-white/10 bg-white/5 rounded-full hover:bg-white/10"
             >
               Contact Me
             </a>
@@ -85,20 +82,26 @@ export function Hero() {
             <path pathLength="1" d="M5 34V17Q5 5 17 5H36 M84 5h19q12 0 12 12v17" />
             <path pathLength="1" d="M5 86v17q0 12 12 12h19m48 0h19q12 0 12-12V86" />
           </svg>
-          <div className="absolute inset-0 bg-gradient-to-tr from-rose-500 to-violet-600 rounded-[2rem] transform rotate-3 scale-105 opacity-45 blur-lg" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-rose-500 to-violet-600 rounded-[2rem] transform rotate-3 scale-105 opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-tr from-rose-500 to-violet-600 rounded-[2rem] transform -rotate-3 scale-[1.02] opacity-80" />
           
           <div className="relative rounded-[2rem] overflow-hidden border border-white/20 bg-card p-2">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70 z-10" />
             <img 
-              src={profileImg} 
+              src="/assets/siddharth-portrait-864.webp"
+              srcSet="/assets/siddharth-portrait-480.webp 480w, /assets/siddharth-portrait-864.webp 864w"
+              sizes="(max-width: 500px) calc(100vw - 48px), 432px"
+              width={864}
+              height={1071}
+              fetchPriority="high"
+              decoding="async"
               alt="Portrait of Siddharth B"
               className="w-full h-auto object-cover rounded-[1.5rem] relative z-0 filter contrast-125 saturate-110"
             />
             
             {/* Floating Badges */}
             <div
-              className="portfolio-badge absolute top-4 left-4 sm:top-6 sm:left-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-white/20 shadow-lg"
+              className="portfolio-badge absolute top-4 left-4 sm:top-6 sm:left-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 border border-white/20 shadow-lg"
             >
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
                 <span className="font-bold font-display text-sm sm:text-lg">1st</span>
@@ -109,7 +112,7 @@ export function Hero() {
               </div>
             </div>
             <div
-              className="portfolio-badge absolute top-1/2 -translate-y-1/2 left-4 sm:translate-y-0 sm:top-auto sm:bottom-6 sm:left-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-white/20 shadow-lg"
+              className="portfolio-badge absolute top-1/2 -translate-y-1/2 left-4 sm:translate-y-0 sm:top-auto sm:bottom-6 sm:left-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 border border-white/20 shadow-lg"
             >
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 shrink-0">
                 <Trophy className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
@@ -120,7 +123,7 @@ export function Hero() {
               </div>
             </div>
             <div
-              className="portfolio-badge absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-white/20 shadow-lg"
+              className="portfolio-badge absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 px-3 py-2 sm:px-4 sm:py-3 rounded-xl flex items-center gap-2 sm:gap-3 bg-black/60 border border-white/20 shadow-lg"
             >
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
                 <span className="font-bold font-display text-sm sm:text-lg">10</span>
